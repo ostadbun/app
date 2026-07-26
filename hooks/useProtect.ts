@@ -20,19 +20,19 @@ export function useProtect() {
     const username = getCookie("username");
   
 
-    if (!auth.isLogin) {
-      if (!username) {
-        router.replace("https://ostadbun.tech/");
-        return;
-      }
+    // if (!auth.isLogin) {
+    //   if (!username) {
+    //     router.replace("https://ostadbun.tech/");
+    //     return;
+    //   }
 
-      const userData: IUser = {
-        username,
-        isAdmin: false,
-      };
+    //   const userData: IUser = {
+    //     username,
+    //     isAdmin: false,
+    //   };
 
-      auth.Login(userData);
-    }
+    //   auth.Login(userData);
+    // }
 
     const checkPermission = async () => {
       try {
