@@ -44,9 +44,7 @@ export function NavMain({
             className="group/collapsible"
             render={<SidebarMenuItem />}
           >
-            <CollapsibleTrigger
-              render={<SidebarMenuButton tooltip={item.title} />}
-            >
+            <CollapsibleTrigger render={<SidebarMenuButton tooltip={item.title} />} >
               {item.icon}
               <span>{item.title}</span>
               <HugeiconsIcon icon={ArrowRight01Icon} strokeWidth={2} className="ms-auto rotate-180 transition-transform duration-200 group-data-open/collapsible:rotate-90" />
