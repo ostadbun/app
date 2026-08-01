@@ -47,8 +47,10 @@ export default function Page() {
         setData(data.data)
 
 
-        const dataPassed: AxiosResponse<passedLessonProfessorUniversity[]> = await api.get("/student/pass")
-        setDataPassed(dataPassed.data)
+        const dataPassed: AxiosResponse<passedLessonProfessorUniversity[] | null> = await api.get("/student/pass")
+
+
+        if (dataPassed.data) setDataPassed(dataPassed.data)
 
       } catch {
 
@@ -68,7 +70,7 @@ export default function Page() {
       const dataPassed: AxiosResponse<passedLessonProfessorUniversity[]> = await api.get("/student/pass")
       setDataPassed(dataPassed.data)
     }
-    catch{}
+    catch { }
   }
 
   return (
