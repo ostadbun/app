@@ -7,7 +7,12 @@ import {
   Sidebar,
   SidebarContent,
   SidebarFooter,
+  SidebarGroup,
+  SidebarGroupLabel,
   SidebarHeader,
+  SidebarMenu,
+  SidebarMenuButton,
+  SidebarMenuItem,
   SidebarRail,
   useSidebar,
 } from "@/components/ui/sidebar"
@@ -21,7 +26,7 @@ import useUserAuthontication from "@/store/useUserAuthontication"
 import { cn } from "@/lib/utils"
 import { ComponentProps, useEffect, useMemo } from "react"
 import { useProtect } from "@/hooks/useProtect"
-import { Home } from "lucide-react"
+import { Cog, Home, PersonStanding, Webhook } from "lucide-react"
 import Link from "next/link"
 
 export function AppSidebar({ ...props }: ComponentProps<typeof Sidebar>) {
@@ -52,7 +57,7 @@ export function AppSidebar({ ...props }: ComponentProps<typeof Sidebar>) {
       {
         title: "موجودیت‌ها",
         url: "#",
-        icon: <Home />,
+        icon: <Webhook/>,
         isActive: true,
         items: [
           { title: "افزودن درس پاس شده", url: "/console/passed_lesson" },
@@ -65,7 +70,7 @@ export function AppSidebar({ ...props }: ComponentProps<typeof Sidebar>) {
       items.push({
         title: "مدیریت",
         url: "#",
-        icon: <HugeiconsIcon icon={Settings05Icon} strokeWidth={2} />,
+        icon: <Cog/>,
         isActive: true,
         items: [
           { title: "لیست معلق‌ها", url: "/admin/pending" },
@@ -94,6 +99,19 @@ export function AppSidebar({ ...props }: ComponentProps<typeof Sidebar>) {
         </SidebarHeader>
       </Link>
       <SidebarContent>
+        <SidebarGroup className="group-data-[collapsible=icon]:hidden">
+          <SidebarGroupLabel>بیشتر</SidebarGroupLabel>
+          <SidebarMenu>
+            <SidebarMenuItem >
+              <SidebarMenuButton render={<Link href={"/console"} />}>
+                  <PersonStanding/>
+                <span>کنسول</span>
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+
+
+          </SidebarMenu>
+        </SidebarGroup>
         <NavMain items={navItem} />
         <NavProjects projects={navData.projects} />
       </SidebarContent>
