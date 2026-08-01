@@ -40,6 +40,7 @@ export default function Page() {
     (async () => {
 
       try {
+        console.log("hello  ")
 
 
 
@@ -52,7 +53,8 @@ export default function Page() {
 
         if (dataPassed.data) setDataPassed(dataPassed.data)
 
-      } catch {
+      } catch (e) {
+        console.log(e);
 
       }
 
@@ -133,7 +135,7 @@ export default function Page() {
         <div className="grid md:grid-cols-4 gap-4 p-4 max-h-[40vhs]">
 
 
-          {data?.professor.map((v, i) => {
+          {data?.professor?.map((v, i) => {
             return (
               <Drawer key={i} swipeDirection="down" >
                 <DrawerTrigger render={<button><RenderButtonHere action={v.action} name={v.name} entity="استاد" status={v.status} /></button>}>{v.name}</DrawerTrigger>
@@ -217,7 +219,7 @@ export default function Page() {
             )
           })}
 
-          {data?.lesson.map((v, i) => {
+          {data?.lesson?.map((v, i) => {
             return (
               <Drawer key={i} swipeDirection="down" >
                 <DrawerTrigger render={<button><RenderButtonHere action={v.action} name={v.name} entity="درس" status={v.status} /></button>}>{v.name}</DrawerTrigger>
@@ -289,7 +291,7 @@ export default function Page() {
 
             )
           })}
-          {data?.major.map((v, i) => {
+          {data?.major?.map((v, i) => {
             return (
               <Drawer key={i} swipeDirection="down" >
                 <DrawerTrigger render={<button><RenderButtonHere action={v.action} name={v.name} entity="رشته" status={v.status} /></button>}>{v.name}</DrawerTrigger>
@@ -352,7 +354,7 @@ export default function Page() {
 
             )
           })}
-          {data?.university.map((v, i) => {
+          {data?.university?.map((v, i) => {
             return (
               <Drawer key={i} swipeDirection="down" >
                 <DrawerTrigger render={<button><RenderButtonHere action={v.action} name={v.name} entity="دانشگاه" status={v.status} /></button>}>{v.name}</DrawerTrigger>

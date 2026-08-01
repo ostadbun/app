@@ -23,7 +23,7 @@ api.interceptors.request.use((config) => {
     const password = "1";
 
     if (username && password) {
-      const basicAuth = btoa(`${username}:ص${password}`);
+      const basicAuth = btoa(`${username}:${password}`);
       config.headers.setAuthorization(`Basic ${basicAuth}`);
     }
   }
